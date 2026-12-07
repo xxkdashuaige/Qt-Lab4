@@ -1,0 +1,5 @@
+/.qmake.stash
+/build*/
+/.qtcreator/
+*.pro.user*
+__pycache__/
