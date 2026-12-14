@@ -14,9 +14,9 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
+MainWindow::MainWindow(QWidget *parent, const QString &initialNickname) : QMainWindow(parent)
 {
-    setWindowTitle(QStringLiteral("Lab4 多线程聊天室"));
+    setWindowTitle(QStringLiteral("Lab4多线程聊天室"));
     resize(640, 470);
     setMinimumSize(520, 390);
 
@@ -41,6 +41,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     m_name = new QLineEdit;
     m_name->setObjectName(QStringLiteral("nickname"));
     m_name->setMaxLength(Chat::MaxNicknameLength);
+    m_name->setText(initialNickname);
     m_join = new QPushButton(QStringLiteral("加入聊天室"));
     m_join->setObjectName(QStringLiteral("joinRoom"));
     m_join->setProperty("primary", true);
@@ -145,6 +146,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
             goOffline(QStringLiteral("连接或登录超时，请检查服务器地址及端口"));
     });
     goOffline(QStringLiteral("尚未连接"));
+    if (!initialNickname.isEmpty())
+        setWindowTitle(QStringLiteral("Lab4 多线程聊天室 · %1").arg(initialNickname));
     m_name->setFocus();
 }
 

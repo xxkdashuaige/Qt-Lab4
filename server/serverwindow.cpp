@@ -13,7 +13,7 @@
 ServerWindow::ServerWindow(const QString &logPath, QWidget *parent)
     : QMainWindow(parent), m_logFile(logPath)
 {
-    setWindowTitle(QStringLiteral("Lab4 聊天室服务器"));
+    setWindowTitle(QStringLiteral("谢兴坤的聊天室服务器"));
     resize(690, 490);
     setMinimumSize(510, 360);
 
@@ -23,7 +23,7 @@ ServerWindow::ServerWindow(const QString &logPath, QWidget *parent)
     layout->setContentsMargins(18, 16, 18, 16);
     layout->setSpacing(10);
 
-    auto *title = new QLabel(QStringLiteral("聊天室服务器"));
+    auto *title = new QLabel(QStringLiteral("谢兴坤的聊天室服务器"));
     title->setObjectName(QStringLiteral("title"));
     layout->addWidget(title);
 
